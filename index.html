@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tucoding — Software a la medida de tu negocio</title>
+  <meta name="description" content="Tucoding es una agencia de desarrollo de software en San Miguel de Tucumán. Construimos sistemas sólidos, intuitivos y eficientes que se adaptan a tu forma de operar." />
+  <meta name="theme-color" content="#134E26" />
+
+  <meta property="og:title" content="Tucoding — Software a la medida de tu negocio" />
+  <meta property="og:description" content="La tecnología tiene que adaptarse a tu forma de operar, y no al revés." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@1,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <!-- 1. NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#top" class="logo" aria-label="Tucoding, ir al inicio">
+        <span class="logo__mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="logo__word">tucoding<span class="dot">.</span></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#casos">Casos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto" class="btn btn--lemon btn--sm nav__cta" data-cta="navbar">Agendá una llamada</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 2. HERO -->
+    <section class="hero section--green" id="top">
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="badge badge--dark reveal">
+          <span class="badge__pulse" aria-hidden="true"></span>
+          Agencia de software · San Miguel de Tucumán
+        </p>
+
+        <h1 class="display display--xl reveal">
+          la tecnología se adapta a vos, no al revés<span class="dot">.</span>
+        </h1>
+
+        <p class="lead lead--light reveal">
+          Diseñamos y desarrollamos software a medida para PyMEs y emprendedores SaaS.
+          Sistemas <strong>sólidos</strong>, <strong>intuitivos</strong> y <strong>eficientes</strong>,
+          construidos alrededor de cómo ya trabaja tu negocio.
+        </p>
+
+        <div class="hero__actions reveal">
+          <a href="#contacto" class="btn btn--lemon btn--lg" data-cta="hero-primary">
+            Contanos tu proyecto <span aria-hidden="true">→</span>
+          </a>
+          <a href="#casos" class="btn btn--ghost-light btn--lg" data-cta="hero-secondary">
+            Ver casos reales
+          </a>
+        </div>
+
+        <ul class="hero__meta reveal" aria-label="Lo que nos define">
+          <li><span class="mono">01</span> Sólido</li>
+          <li><span class="mono">02</span> Intuitivo</li>
+          <li><span class="mono">03</span> Eficiente</li>
+        </ul>
+      </div>
+
+      <div class="hero__code reveal" aria-hidden="true">
+        <div class="code-card">
+          <div class="code-card__bar"><i></i><i></i><i></i><span>tu-negocio.ts</span></div>
+<pre><code><span class="c-k">const</span> sistema = <span class="c-f">construir</span>({
+  proceso:  <span class="c-s">"el tuyo"</span>,
+  equipo:   <span class="c-s">"el tuyo"</span>,
+  curva:    <span class="c-s">"mínima"</span>,
+});
+
+<span class="c-c">// sin forzar tu operación</span>
+sistema.<span class="c-f">deploy</span>(); <span class="c-ok">✓</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROBLEMA vs ENFOQUE -->
+    <section class="section section--cream" id="problema">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">// el problema</p>
+          <h2 class="display display--lg">el software genérico te obliga a cambiar<span class="dot">.</span></h2>
+          <p class="lead">
+            Planillas que no cierran, sistemas enlatados que nadie usa y horas perdidas en tareas que
+            una buena herramienta resolvería sola. Nosotros lo hacemos al revés.
+          </p>
+        </header>
+
+        <div class="compare">
+          <article class="compare__col compare__col--problem reveal">
+            <h3 class="compare__title"><span class="tag tag--muted">Lo de siempre</span></h3>
+            <ul class="compare__list">
+              <li><span class="ico ico--x" aria-hidden="true">✕</span>Herramientas genéricas que te hacen adaptar tus procesos.</li>
+              <li><span class="ico ico--x" aria-hidden="true">✕</span>Datos repartidos en planillas, chats y cuadernos.</li>
+              <li><span class="ico ico--x" aria-hidden="true">✕</span>Interfaces complejas que tu equipo evita usar.</li>
+              <li><span class="ico ico--x" aria-hidden="true">✕</span>Proveedores que entregan y desaparecen.</li>
+            </ul>
+          </article>
+
+          <article class="compare__col compare__col--approach reveal">
+            <h3 class="compare__title"><span class="tag tag--lemon">El enfoque Tucoding</span></h3>
+            <ul class="compare__list">
+              <li><span class="ico ico--ok" aria-hidden="true">✓</span>Primero entendemos cómo operás; después escribimos código.</li>
+              <li><span class="ico ico--ok" aria-hidden="true">✓</span>Toda tu información en un solo lugar, confiable y ordenada.</li>
+              <li><span class="ico ico--ok" aria-hidden="true">✓</span>Interfaces intuitivas que tu equipo adopta desde el día uno.</li>
+              <li><span class="ico ico--ok" aria-hidden="true">✓</span>Acompañamiento real después del lanzamiento.</li>
+            </ul>
+            <a href="#contacto" class="btn btn--ink" data-cta="enfoque">Quiero este enfoque <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SERVICIOS -->
+    <section class="section section--green section--grid" id="servicios">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow eyebrow--light">// qué construimos</p>
+          <h2 class="display display--lg">software que trabaja para vos<span class="dot">.</span></h2>
+        </header>
+
+        <div class="services">
+          <article class="service reveal">
+            <span class="service__num mono">/01</span>
+            <h3>Sistemas de gestión a medida</h3>
+            <p>Turnos, socios, stock, cobros, reportes: modelamos tu operación real en una plataforma propia.</p>
+            <ul class="chips"><li>Dashboards</li><li>Roles</li><li>Reportes</li></ul>
+          </article>
+
+          <article class="service reveal">
+            <span class="service__num mono">/02</span>
+            <h3>Productos SaaS &amp; MVPs</h3>
+            <p>Llevamos tu idea de producto a un MVP listo para vender, con una base técnica que escala.</p>
+            <ul class="chips"><li>Multi-tenant</li><li>Suscripciones</li><li>Onboarding</li></ul>
+          </article>
+
+          <article class="service reveal">
+            <span class="service__num mono">/03</span>
+            <h3>Apps web &amp; mobile</h3>
+            <p>Experiencias rápidas y claras para tus clientes y tu equipo, en cualquier dispositivo.</p>
+            <ul class="chips"><li>Responsive</li><li>PWA</li><li>UX/UI</li></ul>
+          </article>
+
+          <article class="service reveal">
+            <span class="service__num mono">/04</span>
+            <h3>Automatización &amp; integraciones</h3>
+            <p>Conectamos tus herramientas y eliminamos tareas repetitivas para que tu equipo haga lo que importa.</p>
+            <ul class="chips"><li>APIs</li><li>Pagos</li><li>Notificaciones</li></ul>
+          </article>
+        </div>
+
+        <div class="inline-cta reveal">
+          <p>¿No sabés qué necesitás exactamente? <strong>Es normal.</strong> Lo definimos juntos.</p>
+          <a href="#contacto" class="btn btn--lemon" data-cta="servicios">Hablemos de tu caso <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CASOS -->
+    <section class="section section--cream" id="casos">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">// casos reales</p>
+          <h2 class="display display--lg">proyectos que ya están operando<span class="dot">.</span></h2>
+          <p class="lead">Dos perfiles distintos, un mismo principio: el software se adapta al negocio.</p>
+        </header>
+
+        <div class="cases">
+          <article class="case reveal">
+            <div class="case__visual case__visual--lomas" aria-hidden="true">
+              <span class="case__logo">LomasFight</span>
+              <div class="mock">
+                <div class="mock__row"><span></span><b>Socios activos</b></div>
+                <div class="mock__row"><span></span><b>Cuotas al día</b></div>
+                <div class="mock__row"><span></span><b>Asistencias</b></div>
+              </div>
+            </div>
+            <div class="case__body">
+              <p class="tag tag--outline">Dueños de negocio · PyME</p>
+              <h3>LomasFight</h3>
+              <p>
+                Un negocio que necesitaba dejar atrás las planillas y tener el control diario en un solo lugar.
+                Construimos un sistema de gestión pensado a partir de su rutina real, simple de usar para todo el equipo.
+              </p>
+              <ul class="case__points">
+                <li>Gestión centralizada de clientes y pagos</li>
+                <li>Flujos diseñados sobre su operación diaria</li>
+                <li>Interfaz intuitiva, sin curva de aprendizaje</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="case reveal">
+            <div class="case__visual case__visual--trainer" aria-hidden="true">
+              <span class="case__logo">TrainerOS</span>
+              <div class="mock mock--bars">
+                <i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:52%"></i><i style="--h:80%"></i><i style="--h:94%"></i>
+              </div>
+            </div>
+            <div class="case__body">
+              <p class="tag tag--outline">Emprendedores · SaaS</p>
+              <h3>TrainerOS</h3>
+              <p>
+                Un producto SaaS que necesitaba pasar de idea a plataforma lista para usuarios reales.
+                Acompañamos al fundador desde la definición del MVP hasta una base técnica preparada para crecer.
+              </p>
+              <ul class="case__points">
+                <li>Definición de MVP y prioridades de producto</li>
+                <li>Arquitectura escalable desde el inicio</li>
+                <li>Experiencia cuidada para el usuario final</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="center reveal">
+          <a href="#contacto" class="btn btn--green btn--lg" data-cta="casos">Quiero ser el próximo caso <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CÓMO TRABAJAMOS -->
+    <section class="section section--green section--grid" id="proceso">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow eyebrow--light">// cómo trabajamos</p>
+          <h2 class="display display--lg">cuatro pasos, cero sorpresas<span class="dot">.</span></h2>
+        </header>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num">01</span>
+            <h3>Diagnóstico</h3>
+            <p>Nos sentamos con vos a entender tu operación, tus cuellos de botella y tus objetivos.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">02</span>
+            <h3>Diseño</h3>
+            <p>Definimos alcance, flujos y prototipos. Ves cómo va a funcionar antes de escribir código.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">03</span>
+            <h3>Desarrollo iterativo</h3>
+            <p>Entregas frecuentes y visibles. Probás avances reales y ajustamos sobre la marcha.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">04</span>
+            <h3>Lanzamiento &amp; soporte</h3>
+            <p>Salimos a producción, capacitamos a tu equipo y seguimos a tu lado para evolucionar.</p>
+          </li>
+        </ol>
+
+        <div class="inline-cta reveal">
+          <p>El primer paso es una charla sin compromiso.</p>
+          <a href="#contacto" class="btn btn--lemon" data-cta="proceso">Empezar por el diagnóstico <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. EQUIPO -->
+    <section class="section section--cream" id="nosotros">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">// el equipo</p>
+          <h2 class="display display--lg">personas reales detrás del código<span class="dot">.</span></h2>
+          <p class="lead">Un equipo tucumano que habla tu idioma: el de los negocios, no solo el de la tecnología.</p>
+        </header>
+
+        <ul class="team">
+          <li class="member reveal">
+            <div class="member__avatar" aria-hidden="true">PC</div>
+            <h3>Pablo Czurylo</h3>
+            <p class="mono">Tucoding</p>
+          </li>
+          <li class="member reveal">
+            <div class="member__avatar" aria-hidden="true">MP</div>
+            <h3>Maximiliano Prieto</h3>
+            <p class="mono">Tucoding</p>
+          </li>
+          <li class="member reveal">
+            <div class="member__avatar" aria-hidden="true">NZ</div>
+            <h3>Nicolas Zingale</h3>
+            <p class="mono">Tucoding</p>
+          </li>
+          <li class="member reveal">
+            <div class="member__avatar" aria-hidden="true">MS</div>
+            <h3>Matías Saravia</h3>
+            <p class="mono">Tucoding</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8. CTA FINAL -->
+    <section class="section section--deep cta-final" id="contacto">
+      <div class="container cta-final__inner">
+        <div class="cta-final__copy reveal">
+          <p class="eyebrow eyebrow--light">// hablemos</p>
+          <h2 class="display display--lg">contanos cómo opera tu negocio<span class="dot">.</span></h2>
+          <p class="lead lead--light">
+            En una primera charla de 30 minutos entendemos tu situación y te decimos, con honestidad,
+            si el software a medida es lo que necesitás.
+          </p>
+          <ul class="cta-final__perks">
+            <li><span class="ico ico--lemon" aria-hidden="true">✓</span>Sin costo ni compromiso</li>
+            <li><span class="ico ico--lemon" aria-hidden="true">✓</span>Respuesta en menos de 48 h hábiles</li>
+            <li><span class="ico ico--lemon" aria-hidden="true">✓</span>Presencial en Tucumán o remoto</li>
+          </ul>
+          <a href="https://instagram.com/tucoding" target="_blank" rel="noopener" class="handle mono" data-cta="instagram">@tucoding ↗</a>
+        </div>
+
+        <form class="form reveal" id="contactForm" novalidate>
+          <h3 class="form__title">Agendá tu llamada</h3>
+
+          <div class="field">
+            <label for="name">Nombre</label>
+            <input id="name" name="name" type="text" autocomplete="name" required placeholder="¿Cómo te llamás?" />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required placeholder="tu@email.com" />
+          </div>
+
+          <fieldset class="field field--radio">
+            <legend>Soy…</legend>
+            <label class="radio"><input type="radio" name="profile" value="Dueño de negocio / PyME" checked /><span>Dueño de negocio / PyME</span></label>
+            <label class="radio"><input type="radio" name="profile" value="Emprendedor SaaS" /><span>Emprendedor SaaS</span></label>
+          </fieldset>
+
+          <div class="field">
+            <label for="message">¿Qué querés resolver?</label>
+            <textarea id="message" name="message" rows="4" required placeholder="Contanos brevemente tu proyecto o problema…"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--lemon btn--lg btn--block" data-cta="form-submit">
+            Quiero mi llamada <span aria-hidden="true">→</span>
+          </button>
+          <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <a href="#top" class="logo logo--footer" aria-label="Tucoding, ir al inicio">
+          <span class="logo__mark" aria-hidden="true">&lt;/&gt;</span>
+          <span class="logo__word">tucoding<span class="dot">.</span></span>
+        </a>
+        <p class="footer__claim">La tecnología tiene que adaptarse a tu forma de operar, y no al revés.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Pie de página">
+        <a href="#servicios">Servicios</a>
+        <a href="#casos">Casos</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="footer__bottom">
+        <span class="mono">© <span id="year">2026</span> Tucoding · San Miguel de Tucumán, Argentina</span>
+        <a class="mono" href="https://instagram.com/tucoding" target="_blank" rel="noopener">@tucoding</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CTA flotante (mobile) -->
+  <a href="#contacto" class="sticky-cta" id="stickyCta" data-cta="sticky-mobile">Agendá una llamada <span aria-hidden="true">→</span></a>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
