@@ -1,0 +1,13 @@
+/* Solo para la demo */
+.demo-login { min-height: 100dvh; display: grid; align-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; background: #0a0a0a; color: #fff; }
+.demo-login h1 { font-size: 2rem; font-weight: 700; line-height: 1.1; }
+.demo-login p { color: #b4bac4; }
+.demo-login div { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+.demo-login button { padding: 14px 26px; border-radius: 8px; background: #d62828; font-weight: 700; cursor: pointer; }
+.demo-login button:hover { background: #b91f1f; }
+.demo-login button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.demo-barra { position: fixed; inset: auto 0 0; z-index: 45; height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 16px; background: #0d381b; color: #f4f5f0; font-size: 14px; }
+.demo-barra a { color: #d9f029; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.demo-suelta aside { height: calc(100dvh - 44px); }
+.demo-suelta #root { padding-bottom: 44px; background: #f9fafb; }

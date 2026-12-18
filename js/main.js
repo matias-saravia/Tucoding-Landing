@@ -8,8 +8,6 @@ const CONTACT = {
   whatsapp: "",                       // TODO: número con código de país, sin "+" ni espacios (ej: "5493810000000"). Si está vacío se usa email.
 };
 
-document.documentElement.classList.add("js");
-
 (() => {
   const navbar = document.getElementById("navbar");
   const nav = document.getElementById("nav");
@@ -41,22 +39,7 @@ document.documentElement.classList.add("js");
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  /* ---------- Reveal on scroll ---------- */
-  const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-in");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-    reveals.forEach((el, i) => {
-      el.style.transitionDelay = `${Math.min((i % 4) * 70, 210)}ms`;
-      io.observe(el);
-    });
-
     /* ---------- Link activo en navbar ---------- */
     const links = [...nav.querySelectorAll('a[href^="#"]:not(.btn)')];
     const sections = links.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
@@ -73,8 +56,6 @@ document.documentElement.classList.add("js");
     const updateSticky = () => stickyCta.classList.toggle("is-visible", !heroVisible && !contactVisible);
     new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; updateSticky(); }, { threshold: 0.1 }).observe(hero);
     new IntersectionObserver(([e]) => { contactVisible = e.isIntersecting; updateSticky(); }, { threshold: 0.05 }).observe(contact);
-  } else {
-    reveals.forEach((el) => el.classList.add("is-in"));
   }
 
   /* ---------- Tracking de CTAs (listo para GA4 / GTM) ---------- */
@@ -84,6 +65,49 @@ document.documentElement.classList.add("js");
       if (Array.isArray(window.dataLayer)) window.dataLayer.push(payload);
     });
   });
+
+  /* ---------- Demo de LomasFight: se carga recién al abrirla ---------- */
+  const demoOpen = document.getElementById("demoOpen");
+  demoOpen.addEventListener("click", (e) => {
+    // En pantallas chicas, o al abrir en otra pestaña, se usa la página completa
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !window.matchMedia("(min-width: 961px)").matches) return;
+    e.preventDefault();
+    const frame = document.createElement("iframe");
+    frame.className = "demo__frame";
+    frame.src = demoOpen.href;
+    frame.title = "Demo del panel de LomasFight";
+    const stage = document.getElementById("demoStage");
+    stage.classList.add("is-open");
+    stage.replaceChildren(frame);
+
+    // El panel se dibuja a ancho de monitor y se escala para entrar en la columna
+    const PANEL_WIDTH = 1536;
+    const fit = () => {
+      const scale = Math.min(1, stage.clientWidth / PANEL_WIDTH);
+      frame.style.width = `${stage.clientWidth / scale}px`;
+      frame.style.height = `${stage.clientHeight / scale}px`;
+      frame.style.transform = `scale(${scale})`;
+    };
+    fit();
+    new ResizeObserver(fit).observe(stage);
+
+    frame.focus({ preventScroll: true });
+    stage.scrollIntoView();
+  });
+
+  /* ---------- Video de TrainerOS: corre solo mientras está a la vista ---------- */
+  const demoVideo = document.getElementById("demoVideo");
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let onScreen = false;
+    let stoppedByUser = false; // si lo pausa la persona, no vuelve a arrancar solo
+    demoVideo.addEventListener("pause", () => { if (onScreen) stoppedByUser = true; });
+    demoVideo.addEventListener("play", () => { stoppedByUser = false; });
+    new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      if (!onScreen) demoVideo.pause();
+      else if (!stoppedByUser) demoVideo.play().catch(() => {});
+    }, { threshold: 0.4 }).observe(demoVideo);
+  }
 
   /* ---------- Formulario de contacto ---------- */
   const form = document.getElementById("contactForm");
@@ -104,6 +128,7 @@ document.documentElement.classList.add("js");
       const input = form.elements[field];
       input.closest(".field").classList.toggle("is-invalid", !ok);
       input.setAttribute("aria-invalid", String(!ok));
+      document.getElementById(`${field}Error`).hidden = ok;
       if (!ok && !firstInvalid) firstInvalid = input;
     });
 
@@ -137,6 +162,22 @@ document.documentElement.classList.add("js");
     el.addEventListener("input", () => {
       el.closest(".field").classList.remove("is-invalid");
       el.removeAttribute("aria-invalid");
+      const error = document.getElementById(`${el.name}Error`);
+      if (error) error.hidden = true;
     })
   );
+
+  /* ---------- Equipo: girar la card con toque o teclado (el cursor lo resuelve el CSS) ---------- */
+  var members = document.querySelectorAll(".member");
+  members.forEach(function (member) {
+    member.querySelector(".member__toggle").addEventListener("click", function (e) {
+      if (e.pointerType === "mouse") return;
+      var flip = !member.classList.contains("is-flipped");
+      members.forEach(function (m) {
+        var on = m === member && flip;
+        m.classList.toggle("is-flipped", on);
+        m.querySelector(".member__toggle").setAttribute("aria-pressed", String(on));
+      });
+    });
+  });
 })();
