@@ -42,14 +42,24 @@ const CONTACT = {
   if ("IntersectionObserver" in window) {
     /* ---------- Link activo en navbar ---------- */
     const links = [...nav.querySelectorAll('a[href^="#"]:not(.btn)')];
-    const sections = links.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+    // Las demos están dentro de "Casos": si hay dos bloques a la vista, gana el link que va después
+    const targets = new Map();
+    links.forEach((l) => {
+      const section = document.querySelector(l.getAttribute("href"));
+      if (section) targets.set(section, l);
+      if (section && section.matches(".demo")) document.querySelectorAll(".demo").forEach((d) => targets.set(d, l));
+    });
+    const visible = new Set();
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        links.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === `#${entry.target.id}`));
+        visible[entry.isIntersecting ? "add" : "delete"](entry.target);
       });
+      if (!visible.size) return;
+      const shown = [...visible].map((s) => targets.get(s));
+      const active = links.filter((l) => shown.includes(l)).pop();
+      links.forEach((l) => l.classList.toggle("is-active", l === active));
     }, { rootMargin: "-45% 0px -50% 0px" });
-    sections.forEach((s) => spy.observe(s));
+    targets.forEach((_, s) => spy.observe(s));
 
     /* ---------- CTA flotante: visible después del hero y oculto en contacto ---------- */
     let heroVisible = true, contactVisible = false;

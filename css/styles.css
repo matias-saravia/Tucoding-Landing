@@ -29,6 +29,8 @@
   --container: 1280px;
   --gutter:    clamp(18px, 4vw, 40px);
   --nav-h:     72px;
+  --fade:      clamp(96px, 13vw, 200px);  /* Alto del degradado entre secciones */
+  --overhang:  clamp(60px, 16vw, 240px);  /* Cuánto se montan las capturas del hero sobre la sección siguiente */
   --ease:      cubic-bezier(.16, 1, .3, 1);
 }
 
@@ -154,15 +156,45 @@ button, input, textarea { font: inherit; color: inherit; }
 .section { padding: clamp(80px, 11vw, 140px) 0; position: relative; }
 .section--green { background: var(--tc-green); color: var(--on-dark); }
 .section--deep  { background: var(--tc-deep);  color: var(--on-dark); }
-.section--cream { background: var(--tc-cream); color: var(--tc-ink); }
+.section--cream { background-color: var(--tc-cream); color: var(--tc-ink); }
 
-/* Grilla 36px */
-.grid-lines {
+/* Cambios de color: el degradado vive en el bloque claro, en un margen propio sin texto */
+.section--cream, .footer { --from: var(--tc-green); --to: var(--tc-green); }
+#nosotros { --to: var(--tc-deep); }
+.footer { --from: var(--tc-deep); }
+.section--cream {
+  padding: calc(var(--fade) + clamp(32px, 4vw, 56px)) 0;
+  scroll-margin-top: calc(var(--fade) * -.8);
+}
+#problema { padding-top: calc(max(var(--fade), var(--overhang)) + clamp(56px, 7vw, 100px)); scroll-margin-top: 0; }
+@supports (color: color-mix(in oklab, red, blue)) {
+  .section--cream, .footer {
+    --fade-in: var(--from), color-mix(in oklab, var(--from) 88%, var(--tc-cream)) 22%, color-mix(in oklab, var(--from) 50%, var(--tc-cream)) 50%, color-mix(in oklab, var(--from) 12%, var(--tc-cream)) 78%, var(--tc-cream);
+    --fade-out: var(--to), color-mix(in oklab, var(--to) 88%, var(--tc-cream)) 22%, color-mix(in oklab, var(--to) 50%, var(--tc-cream)) 50%, color-mix(in oklab, var(--to) 12%, var(--tc-cream)) 78%, var(--tc-cream);
+    background-repeat: no-repeat; background-size: 100% var(--fade);
+  }
+  .section--cream {
+    background-image: linear-gradient(to bottom, var(--fade-in)), linear-gradient(to top, var(--fade-out));
+    background-position: top, bottom;
+  }
+  .footer { background-image: linear-gradient(to bottom, var(--fade-in)); background-position: top; }
+}
+
+/* Grilla 36px: se desvanece antes de cada cambio de color */
+.grid-lines { isolation: isolate; }
+.grid-lines::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background-image:
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 36px 36px;
   background-position: center top;
+  -webkit-mask-image: linear-gradient(transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+}
+.hero.grid-lines::before {
+  -webkit-mask-image: linear-gradient(#000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(#000 calc(100% - var(--fade)), transparent);
 }
 
 .section__head { margin-bottom: clamp(40px, 5vw, 72px); display: grid; gap: 22px; }
@@ -174,7 +206,8 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; overflow: hidden; padding-top: clamp(40px, 5vw, 72px); }
+/* Por encima de la sección siguiente, para que las capturas se monten sobre ella */
+.hero { display: flow-root; position: relative; z-index: 1; overflow-x: clip; padding-top: clamp(40px, 5vw, 72px); }
 .hero__intro { display: grid; grid-template-columns: 1fr auto; gap: 28px 64px; align-items: start; margin-top: clamp(24px, 3vw, 40px); }
 .hero__intro .lead { max-width: 56ch; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; }
@@ -183,7 +216,7 @@ button, input, textarea { font: inherit; color: inherit; }
 /* Las dos ventanas entran torcidas y calzan en la grilla */
 .showcase {
   display: grid; grid-template-columns: repeat(12, 1fr);
-  margin-top: clamp(40px, 5vw, 64px); margin-bottom: clamp(-120px, -7vw, -40px);
+  margin-top: clamp(40px, 5vw, 64px); margin-bottom: calc(var(--overhang) * -1);
 }
 .showcase .shot { grid-row: 1; }
 .showcase__a { grid-column: 1 / 9; }
@@ -252,6 +285,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .link:hover { color: var(--tc-ink); }
 
 /* ---------- Demos ---------- */
+.demo { scroll-margin-top: 32px; }
 .demo__video { aspect-ratio: 16 / 9; background: #E8EDF4; }
 .demo__head { display: grid; gap: 10px; margin-bottom: 28px; }
 .demo__head h3 { font-family: var(--font-display); font-style: italic; font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.6rem); }
@@ -341,7 +375,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .form__status.is-error { color: #B3261E; }
 
 /* ---------- Footer ---------- */
-.footer { background: var(--tc-cream); color: var(--tc-ink); border-top: 1px solid var(--tc-border); padding: 56px 0 32px; }
+.footer { background-color: var(--tc-cream); color: var(--tc-ink); padding: calc(var(--fade) + 24px) 0 32px; }
 .footer__inner { display: grid; grid-template-columns: 1fr auto; gap: 36px 40px; align-items: start; }
 .footer__claim { margin-top: 14px; color: var(--tc-muted); max-width: 380px; font-size: .95rem; }
 .footer__nav { display: flex; flex-wrap: wrap; gap: 24px; }
